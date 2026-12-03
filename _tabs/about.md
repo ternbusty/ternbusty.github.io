@@ -10,7 +10,7 @@ lang: en
 - **Name**: Ayako Hayasaka, née Iwasaki
 - **Job**: Software engineer at LY Corporation in Tokyo, Japan
 - **Role**: Primarily responsible for providing company-wide technical support in web backend development.
-- **Background**: I have professional knowledge and experience in web backend development. Beyond my professional role, I am actively involved in building low-level systems such as container runtime or filesystem, as seen in my tech conference presentations.
+- **Background**: I have professional knowledge and experience in web backend development. Beyond my professional role, I am actively involved in building low-level systems such as container runtimes and filesystems, as well as compiler engineering. Selected as a Google Summer of Code 2026 contributor for the Kotlin Foundation.
 - **Qualifications**:
   - Medical Doctor License (2021)
   - IPA Security Specialist (2023)
@@ -57,6 +57,12 @@ A specialized task force dedicated to solving high-complexity and mission-critic
 
 ### Conference Presentations
 
+- **Can You Build a Container Runtime in Perl?** *[YAPC::Tokyo 2026](https://yapcjapan.org/2026tokyo/) (Nov 2026)* [[Slides]](https://speakerdeck.com/ternbusty/yapc-container-runtime) <span class="language-tag tag-blue">Perl</span>
+- **Can You Build a Container Runtime in Java? Systems Programming with GraalVM Native Image** *[JJUG CCC 2026 Fall](https://www.java-users.jp/post/ccc2026fall/) (Nov 2026)* [[Slides]](https://speakerdeck.com/ternbusty/graalvm-container-runtime) <span class="language-tag tag-lime">Java</span>
+- **Contributing to the Kotlin Compiler: Enabling Deep Recursion in Kotlin/Wasm** *[Kotlin Fest 2026](https://2026.kotlinfest.dev/) (Nov 2026)* [[Slides]](https://speakerdeck.com/ternbusty/kotlinfest-1113) <span class="language-tag tag-violet">Kotlin</span>
+- **Kotlin/Native for System Programming: Building a Low-Level Container Runtime** *[KotlinLeeds 2026](https://kotlinleeds.com/) (Oct 2026)* [[Slides]](https://speakerdeck.com/ternbusty/native-for-system-programming-building-a-low-level-container-runtime) <span class="language-tag tag-violet">Kotlin</span>
+- **Learning Container Privilege Control by Building My Own Low-Level Container Runtime** *[Japan Community Day at KubeCon + CloudNativeCon Japan 2026](https://events.linuxfoundation.org/kubecon-cloudnativecon-japan/) (Aug 2026)* [[Slides]](https://speakerdeck.com/ternbusty/cncj-container-runtime-privilege) <span class="language-tag tag-violet">Kotlin</span>
+- **Kotlin-Friendly Java API Design with JSpecify** *[JJUG CCC 2026 Spring](https://ccc2026spring.java-users.jp/) (May 2026)* [[Slides]](https://speakerdeck.com/ternbusty/jjug-ccc-spring-2026-jspecify) <span class="language-tag tag-lime">Java</span><span class="language-tag tag-violet">Kotlin</span>
 - **Building a Shared, Persistent Virtual Filesystem for WebAssembly** *[Open Source Summit North America 2026](https://events.linuxfoundation.org/open-source-summit-north-america/) (May 2026)* [[Slides]](https://speakerdeck.com/ternbusty/ossna-wasm-virtual-filesytem) [[Session Recording](https://www.youtube.com/watch?v=Z1-6mAN9V2E)] <span class="language-tag tag-pink">Rust</span>
 - **Building a Low-Level Container Runtime in One Week** *[CloudNative Days Winter 2025](https://event.cloudnativedays.jp/cndw2025/talks/2749) (Nov 2025)* [[Slides]](https://speakerdeck.com/ternbusty/cloudnative-days-winter-2025-zhou-jian-dezuo-rudi-reiyakontenarantaimu) [[Session Recording](https://event.cloudnativedays.jp/cndw2025/talks/2749)] <span class="language-tag tag-violet">Kotlin</span>
 - **Virtual Thread Deep Dive** *[JJUG CCC 2025 Fall](https://sessionize.com/api/v2/es4wssur/view/Sessions) (Nov 2025)* [[Slides]](https://speakerdeck.com/ternbusty/jjug-ccc-2025-fall-virtual-thread-deep-dive) <span class="language-tag tag-lime">Java</span>
@@ -80,7 +86,31 @@ A specialized task force dedicated to solving high-complexity and mission-critic
 - Virtual filesystem for WebAssembly
 - Presented this project at Open Source Summit North America 2026 ([link to the session](https://sched.co/2JQxq), [link to slides](https://speakerdeck.com/ternbusty/ossna-wasm-virtual-filesytem))
 
+### **[Takoyaki](https://github.com/ternbusty/takoyaki)** <span class="language-tag tag-lime">Java</span>
+
+- A low-level OCI container runtime built with Java + GraalVM Native Image, using Panama FFM for native system calls
+- Presented this project at JJUG CCC 2026 Fall ([link to slides](https://speakerdeck.com/ternbusty/graalvm-container-runtime))
+
+### **[Nacre](https://github.com/ternbusty/nacre)** <span class="language-tag tag-blue">Perl</span>
+
+- A Linux OCI container runtime written in Perl
+- Presented this project at YAPC::Tokyo 2026 ([link to slides](https://speakerdeck.com/ternbusty/yapc-container-runtime))
+
 ## Contribution to OSS
+
+### **[GSoC 2026: Tail call support in the Kotlin/Wasm backend](https://summerofcode.withgoogle.com/programs/2026/projects/sJkheg4K)** <span class="language-tag tag-violet">Kotlin</span>
+
+- Integrated the WebAssembly [tail call proposal](https://github.com/WebAssembly/tail-call/blob/main/proposals/tail-call/Overview.md) into the Kotlin/Wasm compiler backend, enabling `return_call` and `return_call_ref` instructions for unbounded recursion without stack overflow
+- **Mentor**: Charlie Zhang (JetBrains) | **Organization**: Kotlin Foundation
+- **Merged PRs** to [JetBrains/kotlin](https://github.com/JetBrains/kotlin)
+  - [KT-20357: Add samples for floorDiv and mod extension functions](https://github.com/JetBrains/kotlin/pull/6015)
+  - [[Wasm] Native Wasm Tail Call Support in the Kotlin/Wasm Backend](https://github.com/JetBrains/kotlin/pull/6396)
+  - [[Wasm] Emit return_call_ref for indirect (callRef) tail calls](https://github.com/JetBrains/kotlin/pull/7604)
+  - [[Wasm] Rewrite associative reduction recursions to tail-recursive accumulator passing style](https://github.com/JetBrains/kotlin/pull/7665)
+- Also contributed a [V8 bug fix](https://chromium-review.googlesource.com/c/v8/v8/+/7989752) discovered during this project
+- [[Final Report]](https://ternbusty.github.io/posts/gsoc-2026-final-report/)
+
+### Other Contributions
 
 - **[takehaya/xdperf](https://github.com/takehaya/xdperf)**: Core developer (Responsible for packet generation using eBPF) <span class="language-tag tag-cyan">Go</span><span class="language-tag tag-gray">C</span>
 - **[kubernetes-sigs/descheduler](https://github.com/kubernetes-sigs/descheduler)**: [feat: Add namespace override settings in Helm Chart](https://github.com/kubernetes-sigs/descheduler/pull/1444)
